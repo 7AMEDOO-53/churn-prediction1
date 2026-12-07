@@ -1,0 +1,27 @@
+# Customer Churn Prediction
+
+## Problem
+
+Churn means a customer stops using a company's service. In this project, I predict which telecom customers will leave.
+Keeping a customer is cheaper than finding a new one, so companies want to know who is about to leave.
+A good model can give the company a list of high-risk customers, so the team can contact them early and offer a discount or better service.
+
+## Dataset
+
+- Telco Customer Churn dataset from Kaggle
+- 7,043 customers and 21 columns
+- Target column: `Churn` (Yes/No)
+- About 26.5% of customers churned, so the classes are imbalanced
+
+## Metrics
+
+Accuracy alone is not enough here. A model that always predicts "no churn" would be correct about 73.5% of the time, but it would find zero customers who leave.
+So I use:
+
+- **F1 score** (main metric): balances precision and recall
+- **ROC-AUC**: how well the model ranks risky customers above safe ones
+- **Recall**: how many real churners the model finds
+
+## Decisions log
+
+- I chose F1 as my main metric, with ROC-AUC and recall, because only 26.5% of customers churn and accuracy alone would be misleading.

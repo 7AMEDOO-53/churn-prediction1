@@ -34,3 +34,11 @@ TotalCharges had 11 blank values for customers with tenure 0 (new customers). I 
 - Kept 22 duplicate rows because they have different customer IDs.
 Changed SeniorCitizen to Yes/No to match the other columns.
 Changed "No internet service" and "No phone service" to "No" because that information is already in InternetService and PhoneService.
+
+## EDA findings 
+- About 26.5% of customers churned.
+Month-to-month contracts: 42.7% churn. Two-year contracts: 2.8%.
+
+- Fiber optic internet: 41.9% churn. DSL: 19.0%.
+
+- Electronic check payment: 45.3% churn. Automatic payments: about 15-17%.

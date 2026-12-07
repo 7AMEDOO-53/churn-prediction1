@@ -25,3 +25,8 @@ So I use:
 ## Decisions log
 
 - I chose F1 as my main metric, with ROC-AUC and recall, because only 26.5% of customers churn and accuracy alone would be misleading.
+TotalCharges had 11 blank values for customers with tenure 0 (new customers). I filled them with 0 because they have not been billed yet.
+
+-I dropped customerID because it has no predictive information.
+
+-"22 rows are identical after dropping customerID, but they have different customer IDs, so they are different customers. I kept them."

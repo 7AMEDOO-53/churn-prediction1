@@ -35,6 +35,11 @@ TotalCharges had 11 blank values for customers with tenure 0 (new customers). I 
 Changed SeniorCitizen to Yes/No to match the other columns.
 Changed "No internet service" and "No phone service" to "No" because that information is already in InternetService and PhoneService.
 
+- Split 80/20 with stratify=y and random_state=42. The test set is locked until the end.
+
+- Baseline (always "no churn"): accuracy 0.735, F1 0, recall 0, ROC-AUC 0.5. This is the floor.
+
+
 ## EDA findings 
 - About 26.5% of customers churned.
 Month-to-month contracts: 42.7% churn. Two-year contracts: 2.8%.
@@ -42,3 +47,5 @@ Month-to-month contracts: 42.7% churn. Two-year contracts: 2.8%.
 - Fiber optic internet: 41.9% churn. DSL: 19.0%.
 
 - Electronic check payment: 45.3% churn. Automatic payments: about 15-17%.
+
+- The baseline always predicts "no churn". It is right for the 73.5% who stay, so accuracy is high, but it finds 0 of the customers who leave, so recall and F1 are 0. This is why accuracy alone is misleading for imbalanced data.

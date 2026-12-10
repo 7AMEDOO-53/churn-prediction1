@@ -39,6 +39,9 @@ Changed "No internet service" and "No phone service" to "No" because that inform
 
 - Baseline (always "no churn"): accuracy 0.735, F1 0, recall 0, ROC-AUC 0.5. This is the floor.
 
+- All preprocessing is inside a Pipeline, so it is fit only on training folds and cannot leak test information.
+
+- I compare models only with stratified 5-fold cross-validation on the training set.
 
 ## EDA findings 
 - About 26.5% of customers churned.
@@ -49,3 +52,5 @@ Month-to-month contracts: 42.7% churn. Two-year contracts: 2.8%.
 - Electronic check payment: 45.3% churn. Automatic payments: about 15-17%.
 
 - The baseline always predicts "no churn". It is right for the 73.5% who stay, so accuracy is high, but it finds 0 of the customers who leave, so recall and F1 are 0. This is why accuracy alone is misleading for imbalanced data.
+
+- I report the mean and standard deviation of cross-validation scores. The mean shows typical performance, and the standard deviation shows how stable the model is across different parts of the data.

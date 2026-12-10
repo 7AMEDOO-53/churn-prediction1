@@ -32,8 +32,10 @@ TotalCharges had 11 blank values for customers with tenure 0 (new customers). I 
 - "22 rows are identical after dropping customerID, but they have different customer IDs, so they are different customers. I kept them."
 
 - Kept 22 duplicate rows because they have different customer IDs.
-Changed SeniorCitizen to Yes/No to match the other columns.
-Changed "No internet service" and "No phone service" to "No" because that information is already in InternetService and PhoneService.
+
+- Changed SeniorCitizen to Yes/No to match the other columns.
+
+- Changed "No internet service" and "No phone service" to "No" because that information is already in InternetService and PhoneService.
 
 - Split 80/20 with stratify=y and random_state=42. The test set is locked until the end.
 
@@ -42,6 +44,12 @@ Changed "No internet service" and "No phone service" to "No" because that inform
 - All preprocessing is inside a Pipeline, so it is fit only on training folds and cannot leak test information.
 
 - I compare models only with stratified 5-fold cross-validation on the training set.
+
+- Logistic Regression beats the baseline: F1 0.593, AUC 0.846 (5-fold CV on the training set).
+
+- Top 3 models are within one std of each other in F1. Random Forest is weaker.
+
+- Recall is low (about 0.54), so I try class_weight="balanced".
 
 ## EDA findings 
 - About 26.5% of customers churned.
@@ -54,3 +62,5 @@ Month-to-month contracts: 42.7% churn. Two-year contracts: 2.8%.
 - The baseline always predicts "no churn". It is right for the 73.5% who stay, so accuracy is high, but it finds 0 of the customers who leave, so recall and F1 are 0. This is why accuracy alone is misleading for imbalanced data.
 
 - I report the mean and standard deviation of cross-validation scores. The mean shows typical performance, and the standard deviation shows how stable the model is across different parts of the data.
+
+- Logistic Regression, XGBoost and LightGBM scored within one standard deviation of each other, so I treat them as roughly equal. Random Forest was weaker. The simple model was as good as the complex ones.

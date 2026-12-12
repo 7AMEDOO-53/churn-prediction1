@@ -25,7 +25,8 @@ So I use:
 ## Decisions log
 
 - I chose F1 as my main metric, with ROC-AUC and recall, because only 26.5% of customers churn and accuracy alone would be misleading.
-TotalCharges had 11 blank values for customers with tenure 0 (new customers). I filled them with 0 because they have not been billed yet.
+
+- TotalCharges had 11 blank values for customers with tenure 0 (new customers). I filled them with 0 because they have not been billed yet.
 
 - I dropped customerID because it has no predictive information.
 
@@ -53,9 +54,18 @@ TotalCharges had 11 blank values for customers with tenure 0 (new customers). I 
 
 - Tuning improved F1 by less than one std, so I treat tuned and untuned models as equal.
 
-- I tested 4 engineered features one at a time with 5-fold CV. None improved F1 by more than the standard deviation (about 0.02), so I did not keep any.
+- I tested 4 engineered features one at a time with 5-fold CV. 
+
+- None improved F1 by more than the standard deviation (about 0.02), so I did not keep any.
+
+- No engineered feature beat the base by more than the std, so I kept the simple feature set.
+
+- I chose the threshold using out-of-fold predictions on the training set only.
+
+- I chose a threshold of 0.56 using out-of-fold predictions on the training set only. F1 was flat between about 0.5 and 0.65, so the gain over 0.5 is small (about +0.01).
 
 ## EDA findings 
+
 - About 26.5% of customers churned.
 Month-to-month contracts: 42.7% churn. Two-year contracts: 2.8%.
 

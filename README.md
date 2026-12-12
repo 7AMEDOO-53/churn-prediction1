@@ -80,3 +80,5 @@ Month-to-month contracts: 42.7% churn. Two-year contracts: 2.8%.
 - Logistic Regression, XGBoost and LightGBM scored within one standard deviation of each other, so I treat them as roughly equal. Random Forest was weaker. The simple model was as good as the complex ones.
 
 - Tuning improved F1 by only about 0.003-0.004, less than one standard deviation, so Logistic Regression and XGBoost are effectively tied at F1 ≈ 0.63.
+
+- On the held-out test set, the final model (Logistic Regression, balanced class weights, threshold 0.56) reached F1 0.617, recall 0.746, precision 0.525 and ROC-AUC 0.842, compared with F1 0 for the baseline. The test F1 is within one standard deviation of the cross-validation F1 (0.637), so there is no sign of overfitting.

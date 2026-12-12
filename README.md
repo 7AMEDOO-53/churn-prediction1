@@ -64,3 +64,5 @@ Month-to-month contracts: 42.7% churn. Two-year contracts: 2.8%.
 - I report the mean and standard deviation of cross-validation scores. The mean shows typical performance, and the standard deviation shows how stable the model is across different parts of the data.
 
 - Logistic Regression, XGBoost and LightGBM scored within one standard deviation of each other, so I treat them as roughly equal. Random Forest was weaker. The simple model was as good as the complex ones.
+
+- Tuning improved F1 by only about 0.003-0.004, less than one standard deviation, so Logistic Regression and XGBoost are effectively tied at F1 ≈ 0.63.

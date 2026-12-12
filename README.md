@@ -51,6 +51,10 @@ TotalCharges had 11 blank values for customers with tenure 0 (new customers). I 
 
 - Recall is low (about 0.54), so I try class_weight="balanced".
 
+- Tuning improved F1 by less than one std, so I treat tuned and untuned models as equal.
+
+- I tested 4 engineered features one at a time with 5-fold CV. None improved F1 by more than the standard deviation (about 0.02), so I did not keep any.
+
 ## EDA findings 
 - About 26.5% of customers churned.
 Month-to-month contracts: 42.7% churn. Two-year contracts: 2.8%.
